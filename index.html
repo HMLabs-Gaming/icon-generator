@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Icon Generator · HMLabs</title>
+    <link rel="icon" href="./mark.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">HMLabs</div>
+      <span>Icon Generator</span>
+      <select id="theme" aria-label="Color theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button id="reset" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg
+        >Reset
+      </button>
+    </header>
+    <dialog
+      id="confirmReset"
+      aria-labelledby="resetTitle"
+      aria-describedby="resetMessage"
+    >
+      <form method="dialog">
+        <h2 id="resetTitle">Reset this icon?</h2>
+        <p id="resetMessage">
+          Your changes will be lost. This restores the selected style’s
+          defaults.
+        </p>
+        <div class="actions">
+          <button autofocus value="cancel">Cancel</button>
+          <button value="reset">Reset icon</button>
+        </div>
+      </form>
+    </dialog>
+    <main>
+      <section class="editor" aria-label="Icon editor">
+        <fieldset>
+          <legend>Style</legend>
+          <div class="styles">
+            <label
+              ><input type="radio" name="style" value="stack" checked /><span
+                id="stack"
+              ></span
+              >Stacked</label
+            >
+            <label
+              ><input type="radio" name="style" value="offset" /><span
+                id="offset"
+              ></span
+              >Offset</label
+            >
+          </div>
+        </fieldset>
+        <div class="fields">
+          <label
+            >Prefix<input
+              id="prefix"
+              maxlength="24"
+              value="HM"
+              spellcheck="false"
+          /></label>
+          <label
+            >Project name<textarea
+              id="name"
+              rows="2"
+              maxlength="240"
+              spellcheck="false"
+              aria-describedby="hint"
+            >
+Keybind
+Stats</textarea
+            >
+          </label>
+          <div class="hint" id="hint">One block per line · Up to 6 lines</div>
+          <label class="check" id="case" hidden
+            ><input type="checkbox" id="upper" checked />Uppercase</label
+          >
+        </div>
+        <fieldset>
+          <legend>Block color</legend>
+          <div class="colors">
+            <input type="color" id="accent" aria-label="Block color picker" />
+            <label
+              ><span>R</span
+              ><input
+                type="number"
+                min="0"
+                max="255"
+                step="1"
+                id="red"
+                required
+            /></label>
+            <label
+              ><span>G</span
+              ><input
+                type="number"
+                min="0"
+                max="255"
+                step="1"
+                id="green"
+                required
+            /></label>
+            <label
+              ><span>B</span
+              ><input
+                type="number"
+                min="0"
+                max="255"
+                step="1"
+                id="blue"
+                required
+            /></label>
+          </div>
+        </fieldset>
+        <details>
+          <summary>Appearance</summary>
+          <div class="options">
+            <label
+              >Background<input type="color" id="background" value="#030303"
+            /></label>
+            <label
+              >Prefix color<input type="color" id="prefixColor" value="#ffffff"
+            /></label>
+            <label class="check"
+              ><input type="checkbox" id="linked" checked />Match text to
+              background</label
+            >
+            <label
+              >Text color<input type="color" id="ink" value="#030303" disabled
+            /></label>
+            <label
+              >Padding <output id="amount"></output
+              ><input type="range" id="padding" min="4" max="40" value="12"
+            /></label>
+          </div>
+        </details>
+      </section>
+      <section class="preview" aria-label="Preview and download">
+        <div class="stage">
+          <div class="meta">
+            <span>Live preview</span><span id="font"></span>
+          </div>
+          <div id="art" role="img"></div>
+        </div>
+        <div class="tools">
+          <label
+            >Format<select id="format">
+              <option value="512">PNG · 512 × 512</option>
+              <option value="1024">PNG · 1024 × 1024</option>
+              <option value="svg">SVG · Editable text</option>
+              <option value="psd">PSD · Raster layers</option>
+            </select></label
+          >
+          <button id="download">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+            >Download
+          </button>
+        </div>
+        <div id="status" role="status"></div>
+      </section>
+    </main>
+    <footer>
+      <span
+        >Developed by
+        <a href="https://hmlabs.eu" target="_blank" rel="noopener noreferrer"
+          >HMLabs</a
+        >
+        under the
+        <a
+          href="https://github.com/HMLabs-Gaming/icon-generator/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener noreferrer"
+          >MIT License</a
+        ></span
+      >
+      <nav aria-label="Legal">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://henrymeyer.de/legal/imprint/" rel="noreferrer"
+          >Imprint</a
+        >
+      </nav>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
